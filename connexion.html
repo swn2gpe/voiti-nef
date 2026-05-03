@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion | Voiti Nèf</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/voitinef.css">
+    <style>
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 20px 60px;
+            background: var(--bg-light);
+        }
+
+        .auth-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 950px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .auth-visual {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-visual::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(212,175,55,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .auth-visual h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-visual p {
+            font-size: 1rem;
+            opacity: 0.9;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-visual .features {
+            list-style: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-visual .features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .auth-visual .features li i {
+            width: 30px;
+            height: 30px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .auth-form-side {
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-form-side h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .auth-form-side .subtitle {
+            color: #999;
+            margin-bottom: 35px;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .form-group .input-icon {
+            position: relative;
+        }
+
+        .form-group .input-icon i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .form-group .input-icon input {
+            padding-left: 42px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 16px;
+            border: 2px solid #e8e8e8;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background: #fafafa;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(128,0,32,0.08);
+            background: white;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 0.85rem;
+        }
+
+        .form-options label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .form-options a {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-auth:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(128,0,32,0.3);
+        }
+
+        .btn-auth:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 25px;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .auth-switch a {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .alert-error {
+            background: #fde8e8;
+            color: #c0392b;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .alert-success {
+            background: #e8f5e9;
+            color: #27ae60;
+            border-left: 4px solid #27ae60;
+        }
+
+        @media (max-width: 768px) {
+            .auth-container {
+                grid-template-columns: 1fr;
+            }
+            .auth-visual {
+                display: none;
+            }
+            .auth-form-side {
+                padding: 40px 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-form-side {
+                padding: 30px 18px;
+            }
+            .auth-form-side h1 { font-size: 1.6rem; }
+            .auth-page { padding: 100px 12px 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="main-header">
+        <nav class="container nav-container">
+            <a href="index.html" class="logo-link">
+                <img src="img/logo.png" alt="Voiti Nèf" class="logo">
+                <span class="logo-text">Voiti Nèf </span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="collection.html">Notre Collection</a></li>
+                <li><a href="agence.html">L'Agence</a></li>
+                <li><a href="panier.html"><i class="fa-solid fa-shopping-cart"></i> Panier <span id="cart-count" class="cart-badge" style="display: none;">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Auth Page -->
+    <div class="auth-page">
+        <div class="auth-container">
+            <!-- Left Visual -->
+            <div class="auth-visual">
+                <h2>Bienvenue chez <br>Voiti Nèf</h2>
+                <p>Connectez-vous pour profiter de tous nos services et suivre vos commandes en temps réel.</p>
+                <ul class="features">
+                    <li><i class="fa-solid fa-truck-fast"></i> Suivi de livraison en temps réel</li>
+                    <li><i class="fa-solid fa-heart"></i> Gérez vos favoris</li>
+                    <li><i class="fa-solid fa-clock-rotate-left"></i> Historique de commandes</li>
+                    <li><i class="fa-solid fa-headset"></i> Support prioritaire</li>
+                </ul>
+            </div>
+
+            <!-- Right Form -->
+            <div class="auth-form-side">
+                <h1>Connexion</h1>
+                <p class="subtitle">Accédez à votre espace personnel</p>
+
+                <div class="alert alert-error" id="login-error"></div>
+
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="email">Adresse email</label>
+                        <div class="input-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="email" placeholder="votre@email.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Mot de passe</label>
+                        <div class="input-icon">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="password" placeholder="Votre mot de passe" required>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label><input type="checkbox"> Se souvenir de moi</label>
+                        <a href="#">Mot de passe oublié ?</a>
+                    </div>
+
+                    <button type="submit" class="btn-auth" id="login-btn">
+                        <i class="fa-solid fa-right-to-bracket"></i> Se connecter
+                    </button>
+                </form>
+
+                <div class="auth-switch">
+                    Pas encore de compte ? <a href="inscription.html">Créer un compte</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <img src="img/logo.png" alt="Voiti Nèf" class="footer-logo">
+                <p>Votre partenaire automobile de confiance en Guadeloupe.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <p>Rue des Palmiers, Pointe-à-Pitre</p>
+                <p>Guadeloupe</p>
+            </div>
+            <div class="footer-col">
+                <h3>Suivez-nous</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Voiti Nèf. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- MVC Architecture -->
+    <script src="models/SecurityModel.js"></script>
+    <script src="models/CartModel.js"></script>
+    <script src="models/AuthModel.js"></script>
+    <script src="views/CartView.js"></script>
+    <script src="views/NavView.js"></script>
+    <script src="controllers/AppController.js"></script>
+    <script>
+        // Rediriger si déjà connecté
+        document.addEventListener('DOMContentLoaded', function() {
+            if (auth.isLoggedIn()) {
+                window.location.href = 'profil.html';
+            }
+        });
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = SecurityUtils.clean(document.getElementById('email').value);
+            const password = document.getElementById('password').value;
+            const errorEl = document.getElementById('login-error');
+            const btn = document.getElementById('login-btn');
+
+            errorEl.style.display = 'none';
+
+            // Validation email
+            if (!SecurityUtils.isValidEmail(email)) {
+                errorEl.textContent = 'Veuillez entrer un email valide.';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            // Rate limiting
+            if (!SecurityUtils.rateLimit('login', 5, 300000)) {
+                errorEl.textContent = 'Trop de tentatives. Veuillez patienter quelques minutes.';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Connexion...';
+
+            setTimeout(() => {
+                const result = auth.login(email, password);
+
+                if (result.success) {
+                    // Rediriger vers le profil ou la page précédente
+                    const redirect = new URLSearchParams(window.location.search).get('redirect');
+                    window.location.href = redirect || 'profil.html';
+                } else {
+                    errorEl.textContent = result.message;
+                    errorEl.style.display = 'block';
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Se connecter';
+                }
+            }, 800);
+        }
+    </script>
+</body>
+</html>

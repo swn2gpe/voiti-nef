@@ -1,0 +1,1271 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Modèles | Voiti Nèf</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/voitinef.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <style>
+        .car-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-card {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .btn-card:hover {
+            background: var(--gold);
+            color: white;
+        }
+
+        .add-to-cart-btn {
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #c9a959;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 480px) {
+            .car-price-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .card-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <header class="main-header">
+        <nav class="container nav-container">
+            <a href="../index.php?page=portfolio" class="btn-back-portfolio" title="Retour aux réalisations">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Portfolio</span>
+            </a>
+            <a href="index.html" class="logo-link">
+                <img src="img/logo.png" alt="Voiti Nèf" class="logo">
+                <span class="logo-text">Voiti Nèf </span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="collection.html" class="active">Notre Collection</a></li>
+                <li><a href="agence.html">L'Agence</a></li>
+                <li><a href="panier.html"><i class="fa-solid fa-shopping-cart"></i> Panier <span id="cart-count" class="cart-badge" style="display: none;">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Notre Collection</h1>
+            <div class="breadcrumb">Accueil / Notre Collection</div>
+        </div>
+    </section>
+
+    <!-- Inventory Section -->
+    <div class="inventory-container">
+        
+        <!-- Sidebar Filters -->
+        <aside class="filters-sidebar">
+            <button id="apply-filters-btn" class="btn btn-primary" style="width:100%; border:none; border-radius:8px; margin-bottom:20px;">Appliquer les filtres</button>
+
+            <div class="filter-group">
+                <div class="filter-title">Catégorie <i class="fa-solid fa-chevron-down"></i></div>
+                <label class="checkbox-label"><input type="checkbox" class="filter-category" value="citadine"> Citadines</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-category" value="suv"> SUV & Crossover</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-category" value="berline"> Berlines</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-category" value="sportive"> Sportives</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-category" value="electrique"> Électriques</label>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-title">Marque <i class="fa-solid fa-chevron-down"></i></div>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="audi"> Audi</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="bmw"> BMW</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="citroën"> Citroën</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="dacia"> Dacia</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="fiat"> Fiat</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="ford"> Ford</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="honda"> Honda</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="hyundai"> Hyundai</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="kia"> Kia</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="mazda"> Mazda</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="mercedes"> Mercedes</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="mini"> Mini</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="nissan"> Nissan</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="opel"> Opel</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="peugeot"> Peugeot</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="porsche"> Porsche</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="renault"> Renault</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="skoda"> Skoda</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="suzuki"> Suzuki</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="tesla"> Tesla</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="toyota"> Toyota</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="volkswagen"> Volkswagen</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-brand" value="volvo"> Volvo</label>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-title">Prix <i class="fa-solid fa-chevron-down"></i></div>
+                <label class="checkbox-label"><input type="checkbox" class="filter-price" value="low"> &lt; 20 000 €</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-price" value="mid"> 20 000 € - 40 000 €</label>
+                <label class="checkbox-label"><input type="checkbox" class="filter-price" value="high"> &gt; 40 000 €</label>
+            </div>
+        </aside>
+
+        <!-- Car List Grid -->
+        <div class="car-grid">
+            
+            <!-- Car 1: Audi A3 -->
+            <article class="car-card" data-category="berline" data-brand="audi" data-price="mid">
+                <div class="car-image-wrapper">
+                    <img src="https://images.pexels.com/photos/12681067/pexels-photo-12681067.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Audi A3 Sportback">
+                </div>
+                <div class="car-details">
+                    <h3 class="car-model">Audi A3</h3>
+                    <p class="car-sub">Sportback S-Line</p>
+                    
+                    <div class="specs-grid">
+                        <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2023</div>
+                        <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Diesel</div>
+                        <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 150 ch</div>
+                        <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+                    </div>
+
+                    <div class="car-price-row">
+                        <span class="price">35 000 €</span>
+                        <div class="card-actions">
+                            <a href="#" class="btn-card">Détails</a>
+                            <button class="add-to-cart-btn" onclick="addToCart({
+                                id: 'audi-a3-001',
+                                name: 'Audi A3',
+                                model: 'Sportback S-Line',
+                                price: 35000,
+                                image: 'https://images.pexels.com/photos/12681067/pexels-photo-12681067.jpeg?auto=compress&cs=tinysrgb&w=800',
+                                year: '2023',
+                                fuel: 'Diesel',
+                                power: '150 ch',
+                                transmission: 'Auto'
+                            })">
+                                <i class="fa-solid fa-cart-plus"></i> Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Car 2: VW Polo -->
+            <article class="car-card" data-category="citadine" data-brand="volkswagen" data-price="mid">
+                <div class="car-image-wrapper">
+                    <img src="https://images.pexels.com/photos/16625624/pexels-photo-16625624.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Volkswagen Polo">
+                </div>
+                <div class="car-details">
+                    <h3 class="car-model">VW Polo</h3>
+                    <p class="car-sub">Style 1.0 TSI</p>
+                    
+                    <div class="specs-grid">
+                        <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2023</div>
+                        <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Essence</div>
+                        <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 95 ch</div>
+                        <div class="spec-item"><i class="fa-solid fa-gears"></i> Manuelle</div>
+                    </div>
+
+                    <div class="car-price-row">
+                        <span class="price">22 000 €</span>
+                        <div class="card-actions">
+                            <a href="#" class="btn-card">Détails</a>
+                            <button class="add-to-cart-btn" onclick="addToCart({
+                                id: 'vw-polo-001',
+                                name: 'VW Polo',
+                                model: 'Style 1.0 TSI',
+                                price: 22000,
+                                image: 'https://images.pexels.com/photos/16625624/pexels-photo-16625624.jpeg?auto=compress&cs=tinysrgb&w=800',
+                                year: '2023',
+                                fuel: 'Essence',
+                                power: '95 ch',
+                                transmission: 'Manuelle'
+                            })">
+                                <i class="fa-solid fa-cart-plus"></i> Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Car 3: Citroen C3 -->
+            <article class="car-card" data-category="citadine" data-brand="citroen" data-price="low">
+                <div class="car-image-wrapper">
+                    <img src="https://images.pexels.com/photos/5690254/pexels-photo-5690254.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Citroën C3">
+                </div>
+                <div class="car-details">
+                    <h3 class="car-model">Citroën C3</h3>
+                    <p class="car-sub">PureTech Shine</p>
+                    
+                    <div class="specs-grid">
+                        <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2023</div>
+                        <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Essence</div>
+                        <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 110 ch</div>
+                        <div class="spec-item"><i class="fa-solid fa-gears"></i> Manuelle</div>
+                    </div>
+
+                    <div class="car-price-row">
+                        <span class="price">19 500 €</span>
+                        <div class="card-actions">
+                            <a href="#" class="btn-card">Détails</a>
+                            <button class="add-to-cart-btn" onclick="addToCart({
+                                id: 'citroen-c3-001',
+                                name: 'Citroën C3',
+                                model: 'PureTech Shine',
+                                price: 19500,
+                                image: 'https://images.pexels.com/photos/5690254/pexels-photo-5690254.jpeg?auto=compress&cs=tinysrgb&w=800',
+                                year: '2023',
+                                fuel: 'Essence',
+                                power: '110 ch',
+                                transmission: 'Manuelle'
+                            })">
+                                <i class="fa-solid fa-cart-plus"></i> Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Car 4: BMW M4 -->
+            <article class="car-card" data-category="coupe" data-brand="bmw" data-price="high">
+                <div class="car-image-wrapper">
+                    <img src="https://images.pexels.com/photos/3849556/pexels-photo-3849556.jpeg?auto=compress&cs=tinysrgb&w=800" alt="BMW M4">
+                </div>
+                <div class="car-details">
+                    <h3 class="car-model">BMW M4</h3>
+                    <p class="car-sub">Compétition Coupé</p>
+                    
+                    <div class="specs-grid">
+                        <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+                        <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Essence</div>
+                        <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 510 ch</div>
+                        <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+                    </div>
+
+                    <div class="car-price-row">
+                        <span class="price">98 000 €</span>
+                        <div class="card-actions">
+                            <a href="#" class="btn-card">Détails</a>
+                            <button class="add-to-cart-btn" onclick="addToCart({
+                                id: 'bmw-m4-001',
+                                name: 'BMW M4',
+                                model: 'Compétition Coupé',
+                                price: 98000,
+                                image: 'https://images.pexels.com/photos/3849556/pexels-photo-3849556.jpeg?auto=compress&cs=tinysrgb&w=800',
+                                year: '2024',
+                                fuel: 'Essence',
+                                power: '510 ch',
+                                transmission: 'Auto'
+                            })">
+                                <i class="fa-solid fa-cart-plus"></i> Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Car 5: Mercedes Class A -->
+            <article class="car-card" data-category="berline" data-brand="mercedes" data-price="mid">
+                <div class="car-image-wrapper">
+                    <img src="https://images.pexels.com/photos/3778776/pexels-photo-3778776.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mercedes Classe A">
+                </div>
+                <div class="car-details">
+                    <h3 class="car-model">Mercedes Classe A</h3>
+                    <p class="car-sub">AMG Line</p>
+                    
+                    <div class="specs-grid">
+                        <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2023</div>
+                        <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Hybride</div>
+                        <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 218 ch</div>
+                        <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+                    </div>
+
+                    <div class="car-price-row">
+                        <span class="price">42 500 €</span>
+                        <div class="card-actions">
+                            <a href="#" class="btn-card">Détails</a>
+                            <button class="add-to-cart-btn" onclick="addToCart({
+                                id: 'mercedes-a-001',
+                                name: 'Mercedes Classe A',
+                                model: 'AMG Line',
+                                price: 42500,
+                                image: 'https://images.pexels.com/photos/3778776/pexels-photo-3778776.jpeg?auto=compress&cs=tinysrgb&w=800',
+                                year: '2023',
+                                fuel: 'Hybride',
+                                power: '218 ch',
+                                transmission: 'Auto'
+                            })">
+                                <i class="fa-solid fa-cart-plus"></i> Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+             <!-- Car 6: Fiat 500 -->
+             <article class="car-card">
+                <div class="car-image-wrapper">
+                    <img src="https://images.pexels.com/photos/32923911/pexels-photo-32923911.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Fiat 500">
+                </div>
+                <div class="car-details">
+                    <h3 class="car-model">Fiat 500</h3>
+                    <p class="car-sub">Dolcevita Hybrid</p>
+                    
+                    <div class="specs-grid">
+                        <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2023</div>
+                        <div class="spec-item"><i class="fa-solid fa-leaf"></i> Hybride</div>
+                        <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 70 ch</div>
+                        <div class="spec-item"><i class="fa-solid fa-gears"></i> Manuelle</div>
+                    </div>
+
+                    <div class="car-price-row">
+                        <span class="price">18 000 €</span>
+                        <a href="#" class="btn-card">Détails</a>
+                    </div>
+                </div>
+            </article>
+<!-- Carte 7 -->
+<article class="car-card" data-category="suv" data-brand="peugeot" data-price="high">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/11558251/pexels-photo-11558251.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Peugeot 3008">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Peugeot 3008</h3>
+        <p class="car-sub">GT Hybride Rechargeable</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Hybride</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 180 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">42 500 €</span>
+            <button class="add-to-cart-btn" onclick="addToCart({
+                id: 'peugeot-3008-001',
+                name: 'Peugeot 3008',
+                model: 'GT Hybride Rechargeable',
+                price: 42500,
+                image: 'https://images.pexels.com/photos/11558251/pexels-photo-11558251.jpeg?auto=compress&cs=tinysrgb&w=800',
+                year: '2024',
+                fuel: 'Hybride',
+                power: '180 ch',
+                transmission: 'Auto'
+            })">
+                <i class="fa-solid fa-cart-plus"></i> Ajouter
+            </button>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 8 -->
+<article class="car-card" data-category="suv" data-brand="renault" data-price="mid">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/32435091/pexels-photo-32435091.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Renault Austral">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Renault Austral</h3>
+        <p class="car-sub">Techno Esprit Alpine</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2023</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Hybride</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 200 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">38 900 €</span>
+            <button class="add-to-cart-btn" onclick="addToCart({
+                id: 'renault-austral-001',
+                name: 'Renault Austral',
+                model: 'Techno Esprit Alpine',
+                price: 38900,
+                image: 'https://images.pexels.com/photos/32435091/pexels-photo-32435091.jpeg?auto=compress&cs=tinysrgb&w=800',
+                year: '2023',
+                fuel: 'Hybride',
+                power: '200 ch',
+                transmission: 'Auto'
+            })">
+                <i class="fa-solid fa-cart-plus"></i> Ajouter
+            </button>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 9 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/19235826/pexels-photo-19235826.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Tesla Model Y">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Tesla Model Y</h3>
+        <p class="car-sub">Propulsion Grande Autonomie</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-bolt"></i> Électrique</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 299 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">45 990 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 10 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/28447308/pexels-photo-28447308.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Volkswagen Golf 8">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Volkswagen Golf 8</h3>
+        <p class="car-sub">R-Line TSI</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2023</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Essence</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 150 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Manuelle</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">32 500 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 11 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/5965100/pexels-photo-5965100.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Toyota Yaris Cross">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Toyota Yaris Cross</h3>
+        <p class="car-sub">Collection Hybride</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Hybride</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 116 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">28 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 12 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/12246946/pexels-photo-12246946.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Dacia Duster">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Dacia Duster</h3>
+        <p class="car-sub">Journey ECO-G</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> GPL</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 100 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Manuelle</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">21 500 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 13 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/14165943/pexels-photo-14165943.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mercedes Classe A">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Mercedes Classe A</h3>
+        <p class="car-sub">200d AMG Line</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2023</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Diesel</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 150 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">39 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 14 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/15758909/pexels-photo-15758909.jpeg?auto=compress&cs=tinysrgb&w=800" alt="BMW Série 1">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">BMW Série 1</h3>
+        <p class="car-sub">120i M Sport</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Essence</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 178 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">41 500 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 15 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/20220997/pexels-photo-20220997.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Audi Q3">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Audi Q3</h3>
+        <p class="car-sub">35 TDI S Tronic</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2023</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Diesel</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 150 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">46 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 16 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/30306584/pexels-photo-30306584.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Citroën ë-C4">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Citroën ë-C4</h3>
+        <p class="car-sub">Shine Électrique</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-bolt"></i> Électrique</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 136 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">36 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 17 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/27533382/pexels-photo-27533382.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Ford Puma">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Ford Puma</h3>
+        <p class="car-sub">ST-Line X</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2023</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Hybride</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 155 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">28 900 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 18 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/4639907/pexels-photo-4639907.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hyundai Tucson">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Hyundai Tucson</h3>
+        <p class="car-sub">Executive Hybride</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Hybride</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 230 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">40 500 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 19 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/9427659/pexels-photo-9427659.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Kia Sportage">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Kia Sportage</h3>
+        <p class="car-sub">GT-line Premium</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Diesel</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 136 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">39 800 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 20 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/10029878/pexels-photo-10029878.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mini Cooper SE">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Mini Cooper SE</h3>
+        <p class="car-sub">Électrique finition Yours</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-bolt"></i> Électrique</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 184 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">37 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 21 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/18231632/pexels-photo-18231632.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Nissan Qashqai">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Nissan Qashqai</h3>
+        <p class="car-sub">e-Power Tekna</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2023</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Hybride</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 190 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">38 500 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 22 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/11738362/pexels-photo-11738362.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Opel Astra">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Opel Astra</h3>
+        <p class="car-sub">GS Line Turbo</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Essence</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 130 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Manuelle</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">30 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 23 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/18198837/pexels-photo-18198837.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Fiat 500e">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Fiat 500e</h3>
+        <p class="car-sub">La Prima</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-bolt"></i> Électrique</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 118 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">29 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 24 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/14667520/pexels-photo-14667520.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Skoda Octavia">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Skoda Octavia</h3>
+        <p class="car-sub">Combi Style</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2023</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Diesel</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 150 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">34 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 25 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/26957121/pexels-photo-26957121.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Volvo XC40">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Volvo XC40</h3>
+        <p class="car-sub">Recharge Plus</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-bolt"></i> Électrique</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 238 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">52 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 26 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/7126215/pexels-photo-7126215.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cupra Formentor">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Cupra Formentor</h3>
+        <p class="car-sub">VZ Hybride</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2023</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Hybride</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 245 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">48 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 27 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/3264504/pexels-photo-3264504.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Peugeot 208">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Peugeot 208</h3>
+        <p class="car-sub">Allure Pack</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Essence</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 100 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Manuelle</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">23 500 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 28 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/35549139/pexels-photo-35549139.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Renault Clio">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Renault Clio</h3>
+        <p class="car-sub">E-Tech Esprit Alpine</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Hybride</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 145 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">25 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 29 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/3581833/pexels-photo-3581833.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Toyota Corolla">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Toyota Corolla</h3>
+        <p class="car-sub">GR Sport</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2023</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Hybride</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 140 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">33 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 30 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/31574909/pexels-photo-31574909.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Volkswagen Tiguan">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Volkswagen Tiguan</h3>
+        <p class="car-sub">R-Line TDI</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Diesel</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 150 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">49 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 31 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/31575930/pexels-photo-31575930.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Audi A3 Sportback">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Audi A3 Sportback</h3>
+        <p class="car-sub">S Line 35 TFSI</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2023</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Essence</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 150 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">37 500 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 32 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/33322125/pexels-photo-33322125.jpeg?auto=compress&cs=tinysrgb&w=800" alt="BMW X1">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">BMW X1</h3>
+        <p class="car-sub">xDrive 30e</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Hybride</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 326 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">55 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 33 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/4056598/pexels-photo-4056598.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mercedes GLA">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Mercedes GLA</h3>
+        <p class="car-sub">250e AMG Line</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2023</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Hybride</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 218 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">58 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 34 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/15089585/pexels-photo-15089585.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Ford Mustang Mach-E">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Ford Mustang Mach-E</h3>
+        <p class="car-sub">Premium AWD</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-bolt"></i> Électrique</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 351 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">62 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 35 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/28576666/pexels-photo-28576666.jpeg?auto=compress&cs=tinysrgb&w=800" alt="MG 4">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">MG 4</h3>
+        <p class="car-sub">Luxury Extended</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-bolt"></i> Électrique</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 245 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">29 990 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 36 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/7459480/pexels-photo-7459480.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Suzuki Swift">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Suzuki Swift</h3>
+        <p class="car-sub">Sport Hybrid</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Hybride</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 129 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Manuelle</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">21 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 37 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/9300914/pexels-photo-9300914.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mazda CX-5">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Mazda CX-5</h3>
+        <p class="car-sub">Homura</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2023</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Essence</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 165 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">42 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 38 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/15501092/pexels-photo-15501092.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Honda Civic">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Honda Civic</h3>
+        <p class="car-sub">e:HEV Advance</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Hybride</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 184 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">39 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 39 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/225841/pexels-photo-225841.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Range Rover Evoque">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Range Rover Evoque</h3>
+        <p class="car-sub">Flexfuel HSE</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2023</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Hybride</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 200 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">68 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+<!-- Carte 40 -->
+<article class="car-card">
+    <div class="car-image-wrapper">
+        <img src="https://images.pexels.com/photos/3221163/pexels-photo-3221163.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Porsche Macan">
+    </div>
+    <div class="car-details">
+        <h3 class="car-model">Porsche Macan</h3>
+        <p class="car-sub">T PDK</p>
+        <div class="specs-grid">
+            <div class="spec-item"><i class="fa-solid fa-calendar"></i> 2024</div>
+            <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> Essence</div>
+            <div class="spec-item"><i class="fa-solid fa-gauge-high"></i> 265 ch</div>
+            <div class="spec-item"><i class="fa-solid fa-gears"></i> Auto</div>
+        </div>
+        <div class="car-price-row">
+            <span class="price">75 000 €</span>
+            <a href="#" class="btn-card">Détails</a>
+        </div>
+    </div>
+</article>
+
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                 <!-- Placeholder logo -->
+                 <div style="font-family:'Playfair Display'; font-size:24px; color:white; font-weight:bold; margin-bottom:10px;">Voiti Nèf</div>
+                <p>Votre partenaire automobile de confiance en Guadeloupe.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <p>Rue des Palmiers, Pointe-à-Pitre</p>
+                <p>Guadeloupe</p>
+            </div>
+            <div class="footer-col">
+                <h3>Suivez-nous</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Voiti Nèf. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- MVC Architecture -->
+    <script src="models/SecurityModel.js"></script>
+    <script src="models/CartModel.js"></script>
+    <script src="models/AuthModel.js"></script>
+    <script src="views/CartView.js"></script>
+    <script src="views/NavView.js"></script>
+    <script src="controllers/AppController.js"></script>
+    <script src="controllers/CollectionController.js"></script>
+    
+    <!-- Modal Structure -->
+    <div id="carModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <img class="modal-image" id="modalImage" src="" alt="Car Image">
+            <div class="modal-info">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Car Model</h2>
+                    <span class="modal-subtitle" id="modalSubtitle">Subtitle</span>
+                </div>
+                
+                <div class="modal-specs">
+                    <div class="modal-spec-item">
+                        <i class="fa-solid fa-calendar"></i>
+                        <span id="modalYear">2023</span>
+                    </div>
+                    <div class="modal-spec-item">
+                        <i class="fa-solid fa-gas-pump"></i>
+                        <span id="modalFuel">Essence</span>
+                    </div>
+                    <div class="modal-spec-item">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span id="modalPower">100 ch</span>
+                    </div>
+                    <div class="modal-spec-item">
+                        <i class="fa-solid fa-gears"></i>
+                        <span id="modalTransmission">Auto</span>
+                    </div>
+                </div>
+
+                <div class="modal-description">
+                    <p id="modalDesc">Découvrez ce véhicule d'exception. Alliant performance, confort et design, il saura répondre à toutes vos attentes. Idéal pour les routes de Guadeloupe, ce modèle offre une expérience de conduite unique.</p>
+                </div>
+
+                <!-- Options du véhicule -->
+                <div class="modal-options">
+                    <h3 class="options-title"><i class="fa-solid fa-sliders"></i> Options disponibles</h3>
+                    <div class="options-grid">
+                        <label class="option-item">
+                            <input type="checkbox" class="option-checkbox" data-option="Peinture métallisée" data-price="800">
+                            <span class="option-check"><i class="fa-solid fa-check"></i></span>
+                            <div class="option-info">
+                                <span class="option-name">Peinture métallisée</span>
+                                <span class="option-price">+800 €</span>
+                            </div>
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" class="option-checkbox" data-option="Vitres teintées" data-price="450">
+                            <span class="option-check"><i class="fa-solid fa-check"></i></span>
+                            <div class="option-info">
+                                <span class="option-name">Vitres teintées</span>
+                                <span class="option-price">+450 €</span>
+                            </div>
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" class="option-checkbox" data-option="GPS intégré" data-price="600">
+                            <span class="option-check"><i class="fa-solid fa-check"></i></span>
+                            <div class="option-info">
+                                <span class="option-name">GPS intégré</span>
+                                <span class="option-price">+600 €</span>
+                            </div>
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" class="option-checkbox" data-option="Caméra de recul" data-price="500">
+                            <span class="option-check"><i class="fa-solid fa-check"></i></span>
+                            <div class="option-info">
+                                <span class="option-name">Caméra de recul</span>
+                                <span class="option-price">+500 €</span>
+                            </div>
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" class="option-checkbox" data-option="Sièges cuir" data-price="1200">
+                            <span class="option-check"><i class="fa-solid fa-check"></i></span>
+                            <div class="option-info">
+                                <span class="option-name">Sièges cuir</span>
+                                <span class="option-price">+1 200 €</span>
+                            </div>
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" class="option-checkbox" data-option="Toit ouvrant" data-price="950">
+                            <span class="option-check"><i class="fa-solid fa-check"></i></span>
+                            <div class="option-info">
+                                <span class="option-name">Toit ouvrant</span>
+                                <span class="option-price">+950 €</span>
+                            </div>
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" class="option-checkbox" data-option="Jantes alliage 18&quot;" data-price="700">
+                            <span class="option-check"><i class="fa-solid fa-check"></i></span>
+                            <div class="option-info">
+                                <span class="option-name">Jantes alliage 18"</span>
+                                <span class="option-price">+700 €</span>
+                            </div>
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" class="option-checkbox" data-option="Climatisation auto bi-zone" data-price="350">
+                            <span class="option-check"><i class="fa-solid fa-check"></i></span>
+                            <div class="option-info">
+                                <span class="option-name">Clim auto bi-zone</span>
+                                <span class="option-price">+350 €</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div class="modal-price-wrapper">
+                        <div class="modal-price" id="modalPrice">0 €</div>
+                        <div class="modal-options-total" id="modalOptionsTotal"></div>
+                    </div>
+                    <button class="modal-action" id="modalAddToCartBtn">
+                        <i class="fa-solid fa-cart-plus"></i> Ajouter au panier
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

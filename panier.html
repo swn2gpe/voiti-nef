@@ -1,0 +1,341 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Panier | Voiti Nèf</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/voitinef.css">
+    <style>
+        .cart-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            margin-top: var(--header-height, 80px);
+        }
+
+        .cart-header {
+            margin-bottom: 40px;
+        }
+
+        .cart-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .cart-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .cart-items {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 150px 1fr auto;
+            gap: 20px;
+            padding: 25px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-image {
+            width: 150px;
+            height: 100px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .cart-item-specs {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .cart-item-specs span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .cart-item-price {
+            text-align: right;
+        }
+
+        .cart-item-price .price {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .remove-btn {
+            background: none;
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .cart-summary {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 30px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .cart-summary h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--dark);
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .summary-line.total {
+            border-top: 2px solid #f0f0f0;
+            padding-top: 20px;
+            margin-top: 20px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: all 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #c9a959;
+            transform: translateY(-2px);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-cart i {
+            font-size: 5rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .empty-cart h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .empty-cart p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .continue-shopping {
+            background: var(--gold);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .continue-shopping:hover {
+            background: #c9a959;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .cart-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-item {
+                grid-template-columns: 100px 1fr;
+            }
+
+            .cart-item-price {
+                grid-column: 2;
+                text-align: left;
+                margin-top: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cart-item {
+                grid-template-columns: 80px 1fr;
+                gap: 10px;
+                padding: 15px;
+            }
+            .cart-header h1 { font-size: 1.8rem; }
+            .checkout-btn { font-size: 0.95rem; padding: 14px; }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <header class="main-header">
+        <nav class="container nav-container">
+            <a href="../index.php?page=portfolio" class="btn-back-portfolio" title="Retour aux réalisations">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Portfolio</span>
+            </a>
+            <a href="index.html" class="logo-link">
+                <img src="img/logo.png" alt="Voiti Nèf" class="logo">
+                <span class="logo-text">Voiti Nèf </span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="collection.html">Notre Collection</a></li>
+                <li><a href="agence.html">L'Agence</a></li>
+                <li><a href="panier.html" class="active"><i class="fa-solid fa-shopping-cart"></i> Panier <span id="cart-count" class="cart-badge">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Cart Container -->
+    <div class="cart-container">
+        <div class="cart-header">
+            <h1>Mon Panier</h1>
+            <p style="color: #666;">Finalisez votre commande pour réserver vos véhicules</p>
+        </div>
+
+        <!-- Empty Cart Message (Hidden by default) -->
+        <div class="empty-cart" id="empty-cart" style="display: none;">
+            <i class="fa-solid fa-shopping-cart"></i>
+            <h2>Votre panier est vide</h2>
+            <p>Découvrez notre collection de véhicules d'exception</p>
+            <a href="collection.html" class="continue-shopping">Découvrir nos véhicules</a>
+        </div>
+
+        <!-- Cart Content -->
+        <div class="cart-content" id="cart-content">
+            <div class="cart-items" id="cart-items-container">
+                <!-- Les articles du panier seront ajoutés ici dynamiquement -->
+            </div>
+
+            <div class="cart-summary">
+                <h2>Récapitulatif</h2>
+                <div class="summary-line">
+                    <span>Sous-total</span>
+                    <span id="subtotal">0 €</span>
+                </div>
+                <div class="summary-line">
+                    <span>Frais de dossier</span>
+                    <span id="fees">500 €</span>
+                </div>
+                <div class="summary-line">
+                    <span>TVA (20%)</span>
+                    <span id="tax">0 €</span>
+                </div>
+                <div class="summary-line total">
+                    <span>Total</span>
+                    <span id="total">0 €</span>
+                </div>
+                <button class="checkout-btn" onclick="goToCheckout()">
+                    <i class="fa-solid fa-lock"></i> Procéder au paiement
+                </button>
+                <a href="collection.html" style="display: block; text-align: center; margin-top: 15px; color: var(--gold); text-decoration: none;">
+                    <i class="fa-solid fa-arrow-left"></i> Continuer mes achats
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <img src="img/logo.png" alt="Voiti Nèf" class="footer-logo">
+                <p>Votre partenaire automobile de confiance en Guadeloupe.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <p>Rue des Palmiers, Pointe-à-Pitre</p>
+                <p>Guadeloupe</p>
+            </div>
+            <div class="footer-col">
+                <h3>Suivez-nous</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Voiti Nèf. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- MVC Architecture -->
+    <script src="models/SecurityModel.js"></script>
+    <script src="models/CartModel.js"></script>
+    <script src="models/AuthModel.js"></script>
+    <script src="views/CartView.js"></script>
+    <script src="views/NavView.js"></script>
+    <script src="controllers/AppController.js"></script>
+</body>
+</html>
+

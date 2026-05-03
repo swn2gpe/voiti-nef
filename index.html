@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voiti Nèf - Excellence Automobile</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/voitinef.css">
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <header class="main-header">
+        <nav class="container nav-container">
+            <a href="../index.php?page=portfolio" class="btn-back-portfolio" title="Retour aux réalisations">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Portfolio</span>
+            </a>
+            <a href="index.html" class="logo-link">
+                <img src="img/logo.png" alt="Voiti Nèf" class="logo">
+                <span class="logo-text">Voiti Nèf </span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Accueil</a></li>
+                <li><a href="collection.html">Notre Collection</a></li>
+                <li><a href="agence.html">L'Agence</a></li>
+                <li><a href="panier.html"><i class="fa-solid fa-shopping-cart"></i> Panier <span id="cart-count" class="cart-badge" style="display: none;">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+            <div class="hero-text-box">
+                <span class="subtitle">Guadeloupe  Excellence  Service</span>
+                <h1 class="main-title">Redécouvrez <br><i>La Route</i></h1>
+                <p class="hero-description">
+                    Nous proposons une gamme diversifiée de véhicules neufs adaptés à tous les budgets. 
+                    Basée en Guadeloupe, Voiti Nèf met un point d'honneur à fournir des services personnalisés et un accompagnement d'exception.
+                </p>
+                <div class="hero-actions">
+                    <a href="collection.html" class="btn btn-primary">Découvrir la collection</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <!-- Using carrousel image as hero element since we dont have separate hero img -->
+                <div class="image-frame">
+                    <img src="img/carrousel_1.jpg" alt="Véhicule de prestige">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Section / Carousel -->
+    <section class="showcase container">
+        <div class="section-header">
+            <h2>Notre Galerie</h2>
+            <div class="separator"></div>
+        </div>
+        
+        <div class="carrousel-container">
+            <div class="carousel-track">
+                <!-- Duplicated for seamless loop -->
+                <div class="carousel-slide"><img src="img/carrousel_1.jpg" alt="Voiture 1"></div>
+                <div class="carousel-slide"><img src="img/carrousel_2.jpg" alt="Voiture 2"></div>
+                <div class="carousel-slide"><img src="img/carrousel_3.jpg" alt="Voiture 3"></div>
+                <div class="carousel-slide"><img src="img/carrousel_4.jpg" alt="Voiture 4"></div>
+                <div class="carousel-slide"><img src="img/carrousel_5.jpg" alt="Voiture 5"></div>
+                <div class="carousel-slide"><img src="img/carrousel_6.jpg" alt="Voiture 6"></div>
+                <!-- Clones -->
+                <div class="carousel-slide"><img src="img/carrousel_1.jpg" alt="Voiture 1"></div>
+                <div class="carousel-slide"><img src="img/carrousel_2.jpg" alt="Voiture 2"></div>
+                <div class="carousel-slide"><img src="img/carrousel_3.jpg" alt="Voiture 3"></div>
+                <div class="carousel-slide"><img src="img/carrousel_4.jpg" alt="Voiture 4"></div>
+                <div class="carousel-slide"><img src="img/carrousel_5.jpg" alt="Voiture 5"></div>
+                <div class="carousel-slide"><img src="img/carrousel_6.jpg" alt="Voiture 6"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <img src="img/logo.png" alt="Voiti Nèf" class="footer-logo">
+                <p>Votre partenaire automobile de confiance en Guadeloupe.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <p>Rue des Palmiers, Pointe-à-Pitre</p>
+                <p>Guadeloupe</p>
+            </div>
+            <div class="footer-col">
+                <h3>Suivez-nous</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Voiti Nèf. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- MVC Architecture -->
+    <script src="models/SecurityModel.js"></script>
+    <script src="models/CartModel.js"></script>
+    <script src="models/AuthModel.js"></script>
+    <script src="views/CartView.js"></script>
+    <script src="views/NavView.js"></script>
+    <script src="controllers/AppController.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paiement Sécurisé | Voiti Nèf</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/voitinef.css">
+    <style>
+        .payment-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            margin-top: var(--header-height, 80px);
+        }
+
+        .payment-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .payment-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .payment-steps {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #999;
+        }
+
+        .step.active {
+            color: var(--gold);
+        }
+
+        .step-number {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .step.active .step-number {
+            background: var(--gold);
+            color: white;
+        }
+
+        .payment-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+        }
+
+        .payment-form {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 35px;
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+        }
+
+        .form-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .card-icons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .card-icons i {
+            font-size: 2rem;
+            color: #555;
+        }
+
+        .order-summary {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 30px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .order-summary h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--dark);
+        }
+
+        .order-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .order-item-image {
+            width: 80px;
+            height: 60px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .order-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .order-item-details h4 {
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .order-item-details .price {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: #666;
+        }
+
+        .summary-line.total {
+            border-top: 2px solid #f0f0f0;
+            padding-top: 20px;
+            margin-top: 20px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .pay-btn {
+            width: 100%;
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: all 0.3s;
+        }
+
+        .pay-btn:hover {
+            background: #c9a959;
+            transform: translateY(-2px);
+        }
+
+        .security-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #27ae60;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .payment-content {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .payment-container { padding: 30px 15px; }
+            .payment-header h1 { font-size: 1.8rem; }
+            .payment-steps { gap: 10px; font-size: 0.8rem; }
+            .step-number { width: 28px; height: 28px; font-size: 0.85rem; }
+            .form-section { padding: 20px 15px; }
+            .form-section h2 { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <header class="main-header">
+        <nav class="container nav-container">
+            <a href="index.html" class="logo-link">
+                <img src="img/logo.png" alt="Voiti Nèf" class="logo">
+                <span class="logo-text">Voiti Nèf </span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="collection.html">Notre Collection</a></li>
+                <li><a href="agence.html">L'Agence</a></li>
+                <li><a href="panier.html"><i class="fa-solid fa-shopping-cart"></i> Panier <span id="cart-count" class="cart-badge">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Payment Container -->
+    <div class="payment-container">
+        <div class="payment-header">
+            <h1>Paiement Sécurisé</h1>
+            <p style="color: #666;">Finalisez votre commande en toute sécurité</p>
+        </div>
+
+        <div class="payment-steps">
+            <div class="step">
+                <span class="step-number">1</span>
+                <span>Panier</span>
+            </div>
+            <div class="step active">
+                <span class="step-number">2</span>
+                <span>Paiement</span>
+            </div>
+            <div class="step">
+                <span class="step-number">3</span>
+                <span>Confirmation</span>
+            </div>
+        </div>
+
+        <div class="payment-content">
+            <div class="payment-form">
+                <!-- Informations personnelles -->
+                <div class="form-section">
+                    <h2>Informations personnelles</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">Prénom *</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Nom *</label>
+                            <input type="text" id="lastName" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Téléphone *</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                </div>
+
+                <!-- Adresse -->
+                <div class="form-section">
+                    <h2>Adresse</h2>
+                    <div class="form-group">
+                        <label for="address">Adresse *</label>
+                        <input type="text" id="address" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">Ville *</label>
+                            <input type="text" id="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="postal">Code postal *</label>
+                            <input type="text" id="postal" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informations de paiement -->
+                <div class="form-section">
+                    <h2>Informations de paiement</h2>
+                    <div class="card-icons">
+                        <i class="fa-brands fa-cc-visa"></i>
+                        <i class="fa-brands fa-cc-mastercard"></i>
+                        <i class="fa-brands fa-cc-amex"></i>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardNumber">Numéro de carte *</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry">Date d'expiration *</label>
+                            <input type="text" id="expiry" placeholder="MM/AA" maxlength="5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV *</label>
+                            <input type="text" id="cvv" placeholder="123" maxlength="3" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="pay-btn" onclick="processPayment()">
+                    <i class="fa-solid fa-lock"></i> Payer maintenant
+                </button>
+
+                <div class="security-info">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Paiement 100% sécurisé SSL</span>
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <h2>Récapitulatif</h2>
+                <div id="order-items">
+                    <!-- Les articles seront ajoutés ici dynamiquement -->
+                </div>
+                <div class="summary-line">
+                    <span>Sous-total</span>
+                    <span id="subtotal">0 €</span>
+                </div>
+                <div class="summary-line">
+                    <span>Frais de dossier</span>
+                    <span id="fees">500 €</span>
+                </div>
+                <div class="summary-line">
+                    <span>TVA (20%)</span>
+                    <span id="tax">0 €</span>
+                </div>
+                <div class="summary-line total">
+                    <span>Total</span>
+                    <span id="total">0 €</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <img src="img/logo.png" alt="Voiti Nèf" class="footer-logo">
+                <p>Votre partenaire automobile de confiance en Guadeloupe.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <p>Rue des Palmiers, Pointe-à-Pitre</p>
+                <p>Guadeloupe</p>
+            </div>
+            <div class="footer-col">
+                <h3>Suivez-nous</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Voiti Nèf. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- MVC Architecture -->
+    <script src="models/SecurityModel.js"></script>
+    <script src="models/CartModel.js"></script>
+    <script src="models/AuthModel.js"></script>
+    <script src="views/CartView.js"></script>
+    <script src="views/NavView.js"></script>
+    <script src="controllers/AppController.js"></script>
+    <script src="controllers/PaymentController.js"></script>
+    <script>
+        // Pré-remplir le formulaire si l'utilisateur est connecté
+        document.addEventListener('DOMContentLoaded', function() {
+            if (auth && auth.isLoggedIn()) {
+                const user = auth.getCurrentUser();
+                if (user) {
+                    if (user.firstName) document.getElementById('firstName').value = user.firstName;
+                    if (user.lastName) document.getElementById('lastName').value = user.lastName;
+                    if (user.email) document.getElementById('email').value = user.email;
+                    if (user.phone) document.getElementById('phone').value = user.phone;
+                    if (user.address) document.getElementById('address').value = user.address;
+                    if (user.city) document.getElementById('city').value = user.city;
+                    if (user.postal) document.getElementById('postal').value = user.postal;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
